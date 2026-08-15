@@ -23,7 +23,7 @@
 
 ## Install / Instalación
 
-1. Download `tapvpn.zip` from the [landing page](https://tapvpn-xxx.vercel.app) (or generate it: `npm run zip`).
+1. Download `tapvpn.zip` from the [landing page](https://tapvpn.vercel.app) (or generate it: `npm run zip`).
 2. Open `chrome://extensions`, enable **Developer mode / Modo desarrollador**.
 3. Unzip and click **Load unpacked / Cargar descomprimida**, select the folder.
 
