@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>TapVpn</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="geo.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <div class="console">
+    <div class="console-bar">
+      <span class="console-title">tapvpn — mission console</span>
+      <span class="console-state" id="stateLed" data-state="off"><span data-i18n="statusOff">OFFLINE</span></span>
+      <span class="console-tagline" data-i18n="tagline">simulated tunnel, real control</span>
+    </div>
+
+    <main class="panel">
+      <p class="prompt-line"><span class="ps">tapvpn $</span> <button id="toggleBtn" class="btn-toggle" data-i18n="connect">[ connect ]</button></p>
+      <p class="out" id="out"></p>
+
+      <p class="form-line">
+        <label for="countrySel"><span class="ps" data-i18n="country">location:</span></label>
+        <select id="countrySel" class="sel">
+          <option value="us">United States</option>
+          <option value="ca">Canada</option>
+          <option value="gb">United Kingdom</option>
+          <option value="de">Germany</option>
+          <option value="fr">France</option>
+          <option value="es">Spain</option>
+          <option value="jp">Japan</option>
+          <option value="au">Australia</option>
+          <option value="br">Brazil</option>
+          <option value="nl">Netherlands</option>
+        </select>
+      </p>
+
+      <p class="metric"><span class="ps" data-i18n="session">session:</span> <span id="sessionTime" class="value">--:--:--</span></p>
+
+      <p class="demo-note" data-i18n="demoNote">simulation — no traffic is routed, proxied or encrypted</p>
+
+      <p class="form-line lang">
+        <label for="langSel"><span class="ps">lang:</span></label>
+        <select id="langSel" class="sel">
+          <option value="en">English</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+          <option value="pt">Português</option>
+          <option value="it">Italiano</option>
+          <option value="de">Deutsch</option>
+        </select>
+      </p>
+
+      <footer class="foot">
+        <span data-i18n="credit">Built by Harley Vásquez</span>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "name": "tapvpn",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TapVpn — simulated VPN console for Chromium (MV3): fake tunnel toggle, demo locations, status banner. Demo only, routes nothing.",
+  "type": "module",
+  "scripts": {
+    "probe": "node tests/probe.mjs",
+    "zip": "node tools/zip.mjs",
+    "gen-icons": "node tools/gen-icons.mjs"
+  },
+  "devDependencies": {
+    "archiver": "^7.0.1",
+    "puppeteer": "^25.7.0"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "TapVpn",
+  "version": "1.0.0",
+  "description": "TapVpn is a SIMULATED VPN console: toggles a fake protected tunnel, swaps your demo location, and paints a status banner over the active page. Demo only — it does not route, proxy or encrypt any traffic.",
+  "minimum_chrome_version": "111",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["geo.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "TapVpn",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

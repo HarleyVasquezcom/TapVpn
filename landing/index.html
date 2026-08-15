@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TapVpn — the simulated tunnel console</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --panel: #0f1a2e;
+      --line: #1f3354;
+      --ink: #e2e8f0;
+      --dim: #7dd3fc;
+      --dark: #3b5878;
+      --cyan: #22d3ee;
+      --amber: #fbbf24;
+      --mono: 'Consolas', 'Menlo', 'Courier New', monospace;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(120% 90% at 50% 0%, #101c33, var(--bg) 65%);
+      color: var(--ink);
+      font-family: var(--mono);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 52px 24px 72px; }
+    header.brand {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 14px 18px;
+    }
+    .wordmark { font-size: 1.7rem; letter-spacing: 4px; display: block; }
+    .wordmark .dot { color: var(--cyan); }
+    .edition { color: var(--dark); font-size: .78rem; letter-spacing: 1px; }
+    select.lang-sel { font: inherit; background: var(--bg); color: var(--ink); border: 1px solid var(--line); padding: 6px 10px; border-radius: 4px; }
+    .led { display: block; color: var(--cyan); letter-spacing: 3px; text-transform: uppercase; font-size: .8rem; margin: 34px 0 8px; }
+    h1 { font-size: 2.25rem; margin: 0 0 10px; max-width: 660px; text-shadow: 0 0 12px rgba(34, 211, 238, .45); }
+    .sub { color: var(--dim); max-width: 680px; font-size: 1.05rem; }
+    .feature-grid { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; max-width: 900px; }
+    .feature { border: 1px solid var(--line); border-radius: 6px; padding: 16px; background: rgba(15, 26, 46, .5); }
+    .feature .f-badge { color: var(--cyan); font-size: .75rem; letter-spacing: 2px; }
+    .feature strong { display: block; margin-top: 6px; }
+    .feature p { margin: 6px 0 0; color: var(--dim); font-size: .9rem; }
+    .demo-note {
+      margin-top: 30px; max-width: 900px; border: 1px dashed var(--amber); border-radius: 6px;
+      padding: 13px 18px; color: var(--amber); background: rgba(251, 191, 36, .06); font-size: .85rem;
+    }
+    .cta-row { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 34px; }
+    .btn-download {
+      display: inline-block; font: inherit; background: var(--cyan); color: #04101c; border: none;
+      border-radius: 3px; padding: 13px 26px; text-decoration: none; font-weight: bold; letter-spacing: .5px;
+    }
+    .btn-download:hover { box-shadow: 0 0 18px rgba(34, 211, 238, .6); }
+    .hint { color: var(--dark); font-size: .85rem; }
+    footer { margin-top: 54px; border-top: 1px solid var(--line); padding-top: 14px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--dark); font-size: .85rem; }
+    @media (max-width: 560px) { h1 { font-size: 1.65rem; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="brand">
+      <div class="brand-id">
+        <strong class="wordmark">Tap<span class="dot">V</span>pn</strong>
+        <span class="edition">simulated tunnel console — v1.0.0</span>
+      </div>
+      <select id="langSel" class="lang-sel">
+        <option value="en">English</option>
+        <option value="es">Español</option>
+        <option value="fr">Français</option>
+        <option value="pt">Português</option>
+        <option value="it">Italiano</option>
+        <option value="de">Deutsch</option>
+      </select>
+    </header>
+
+    <span class="led" data-i18n="ledNo">one tap · ten demo locations · zero routing</span>
+    <h1 data-i18n="heroTitle">The simulated tunnel console</h1>
+    <p class="sub" data-i18n="heroSub">TapVpn is an honest VPN interface simulation: flip a tunnel toggle, pick a demo location, and watch a status banner paint itself over the active page. It simulates the feel of a VPN control plane — it never touches your actual traffic.</p>
+
+    <div class="feature-grid">
+      <div class="feature">
+        <span class="f-badge" data-i18n="f1b">CONTROL</span>
+        <strong data-i18n="f1t">One-tap tunnel toggle</strong>
+        <p data-i18n="f1d">Connect and disconnect with a single button. The state persists across popup reloads.</p>
+      </div>
+      <div class="feature">
+        <span class="f-badge" data-i18n="f2b">LOCATIONS</span>
+        <strong data-i18n="f2t">Ten demo locations</strong>
+        <p data-i18n="f2d">US, Canada, UK, Germany, France, Spain, Japan, Australia, Brazil, Netherlands — each with a masked demo address.</p>
+      </div>
+      <div class="feature">
+        <span class="f-badge" data-i18n="f3b">BANNER</span>
+        <strong data-i18n="f3t">Live status banner</strong>
+        <p data-i18n="f3d">The active page shows your demo location, masked address and a ticking session timer.</p>
+      </div>
+      <div class="feature">
+        <span class="f-badge" data-i18n="f4b">HONESTY</span>
+        <strong data-i18n="f4t">Explicitly simulated</strong>
+        <p data-i18n="f4d">The console and banner always carry a demo note: no traffic is routed, proxied or encrypted.</p>
+      </div>
+    </div>
+
+    <div class="demo-note" data-i18n="demoNote">
+      Simulation only. TapVpn does not route, proxy, encrypt or anonymize any traffic; it is a UX demo of a VPN control plane. Demo addresses use the reserved documentation ranges (198.51.100.0/24, 203.0.113.0/24).
+    </div>
+
+    <div class="cta-row">
+      <a class="btn-download" href="tapvpn.zip" download data-i18n="cta">Download TapVpn (.zip)</a>
+      <span class="hint" data-i18n="ctaHint">load it at chrome://extensions → Developer mode → Load unpacked</span>
+    </div>
+
+    <footer>
+      <span data-i18n="credit">Built by Harley Vásquez</span>
+      <span data-i18n="foot">Chromium MV3 · one permission (storage) · demo only</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var DICT = {
+        en: {
+          ledNo: 'one tap · ten demo locations · zero routing',
+          heroTitle: 'The simulated tunnel console',
+          heroSub: 'TapVpn is an honest VPN interface simulation: flip a tunnel toggle, pick a demo location, and watch a status banner paint itself over the active page. It simulates the feel of a VPN control plane — it never touches your actual traffic.',
+          f1b: 'CONTROL', f1t: 'One-tap tunnel toggle', f1d: 'Connect and disconnect with a single button. The state persists across popup reloads.',
+          f2b: 'LOCATIONS', f2t: 'Ten demo locations', f2d: 'US, Canada, UK, Germany, France, Spain, Japan, Australia, Brazil, Netherlands — each with a masked demo address.',
+          f3b: 'BANNER', f3t: 'Live status banner', f3d: 'The active page shows your demo location, masked address and a ticking session timer.',
+          f4b: 'HONESTY', f4t: 'Explicitly simulated', f4d: 'The console and banner always carry a demo note: no traffic is routed, proxied or encrypted.',
+          demoNote: 'Simulation only. TapVpn does not route, proxy, encrypt or anonymize any traffic; it is a UX demo of a VPN control plane. Demo addresses use the reserved documentation ranges (198.51.100.0/24, 203.0.113.0/24).',
+          cta: 'Download TapVpn (.zip)', ctaHint: 'load it at chrome://extensions → Developer mode → Load unpacked',
+          credit: 'Built by Harley Vásquez', foot: 'Chromium MV3 · one permission (storage) · demo only',
+        },
+        es: {
+          ledNo: 'un toque · diez ubicaciones demo · cero enrutamiento',
+          heroTitle: 'La consola VPN simulada',
+          heroSub: 'TapVpn es una simulación honesta de interfaz VPN: activa un túnel de un toque, elige una ubicación demo y mira cómo se pinta un banner de estado sobre la página activa. Simula la sensación de un panel de control VPN — nunca toca tu tráfico real.',
+          f1b: 'CONTROL', f1t: 'Túnel de un toque', f1d: 'Conecta y desconecta con un solo botón. El estado persiste al recargar el popup.',
+          f2b: 'UBICACIONES', f2t: 'Diez ubicaciones demo', f2d: 'EE. UU., Canadá, Reino Unido, Alemania, Francia, España, Japón, Australia, Brasil y Países Bajos — cada una con una dirección demo enmascarada.',
+          f3b: 'BANNER', f3t: 'Banner de estado en vivo', f3d: 'La página activa muestra tu ubicación demo, dirección enmascarada y un temporizador de sesión en marcha.',
+          f4b: 'HONESTIDAD', f4t: 'Explícitamente simulado', f4d: 'La consola y el banner siempre llevan una nota demo: ningún tráfico se enruta, proxya ni cifra.',
+          demoNote: 'Solo simulación. TapVpn no enruta, proxya, cifra ni anonimiza ningún tráfico; es una demo de UX de un panel de control VPN. Las direcciones demo usan los rangos reservados de documentación (198.51.100.0/24, 203.0.113.0/24).',
+          cta: 'Descargar TapVpn (.zip)', ctaHint: 'cárgalo en chrome://extensions → Modo desarrollador → Cargar descomprimida',
+          credit: 'Creado por Harley Vásquez', foot: 'Chromium MV3 · un permiso (storage) · solo demo',
+        },
+        fr: {
+          ledNo: 'un geste · dix lieux de démo · zéro routage',
+          heroTitle: 'La console de tunnel simulé',
+          heroSub: 'TapVpn est une simulation honnête d\'interface VPN : activez un tunnel, choisissez un lieu de démo et regardez une bannière d\'état se peindre sur la page active. Elle simule le ressenti d\'un panneau de contrôle VPN — elle ne touche jamais à votre trafic réel.',
+          f1b: 'CONTRÔLE', f1t: 'Tunnel en un geste', f1d: 'Connectez et déconnectez d\'un seul bouton. L\'état persiste après le rechargement du popup.',
+          f2b: 'LIEUX', f2t: 'Dix lieux de démo', f2d: 'États-Unis, Canada, Royaume-Uni, Allemagne, France, Espagne, Japon, Australie, Brésil, Pays-Bas — chacun avec une adresse de démo masquée.',
+          f3b: 'BANNIÈRE', f3t: 'Bannière d\'état en direct', f3d: 'La page active affiche votre lieu de démo, l\'adresse masquée et un chrono de session.',
+          f4b: 'HONNÊTETÉ', f4t: 'Explicitement simulé', f4d: 'La console et la bannière portent toujours une note de démo : aucun trafic n\'est routé, proxyfié ou chiffré.',
+          demoNote: 'Simulation uniquement. TapVpn ne route, ne proxifie, ne chiffre ni n\'anonymise aucun trafic ; c\'est une démo UX d\'un panneau de contrôle VPN. Les adresses de démo utilisent les plages de documentation réservées (198.51.100.0/24, 203.0.113.0/24).',
+          cta: 'Télécharger TapVpn (.zip)', ctaHint: 'chargez-la dans chrome://extensions → Mode développeur → Charger l\'extension non empaquetée',
+          credit: 'Créé par Harley Vásquez', foot: 'Chromium MV3 · un seul permission (storage) · démo uniquement',
+        },
+        pt: {
+          ledNo: 'um toque · dez locais demo · zero roteamento',
+          heroTitle: 'A consola VPN simulada',
+          heroSub: 'O TapVpn é uma simulação honesta de interface VPN: ligue um túnel, escolha um local demo e veja um banner de status se pintar sobre a página ativa. Simula a sensação de um painel de controle VPN — nunca toca no seu tráfego real.',
+          f1b: 'CONTROLE', f1t: 'Túnel em um toque', f1d: 'Conecte e desconecte com um único botão. O estado persiste ao recarregar o popup.',
+          f2b: 'LOCAIS', f2t: 'Dez locais demo', f2d: 'EUA, Canadá, Reino Unido, Alemanha, França, Espanha, Japão, Austrália, Brasil e Países Baixos — cada um com um endereço demo mascarado.',
+          f3b: 'BANNER', f3t: 'Banner ao vivo', f3d: 'A página ativa mostra seu local demo, endereço mascarado e um cronômetro de sessão ativo.',
+          f4b: 'HONESTIDADE', f4t: 'Explícitamente simulado', f4d: 'A consola e o banner sempre carregam uma nota demo: nenhum tráfego é roteado, passado por proxy ou criptografado.',
+          demoNote: 'Somente simulação. O TapVpn não roteia, passa por proxy, criptografa ou anonimiza nenhum tráfego; é uma demo de UX de um painel de controle VPN. Os endereços demo usam as faixas reservadas de documentação (198.51.100.0/24, 203.0.113.0/24).',
+          cta: 'Baixar TapVpn (.zip)', ctaHint: 'carregue em chrome://extensions → Modo desenvolvedor → Carregar sem compactação',
+          credit: 'Criado por Harley Vásquez', foot: 'Chromium MV3 · uma permissão (storage) · só demo',
+        },
+        it: {
+          ledNo: 'un tocco · dieci posizioni demo · zero routing',
+          heroTitle: 'La console VPN simulata',
+          heroSub: 'TapVpn è una simulazione onesta di interfaccia VPN: attiva un tunnel, scegli una posizione demo e guarda un banner di stato dipingersi sulla pagina attiva. Simula la sensazione di un pannello di controllo VPN — non tocca mai il tuo traffico reale.',
+          f1b: 'CONTROLLO', f1t: 'Tunnel in un tocco', f1d: 'Connetti e scollega con un solo pulsante. Lo stato persiste dopo il ricaricamento del popup.',
+          f2b: 'POSIZIONI', f2t: 'Dieci posizioni demo', f2d: 'Stati Uniti, Canada, Regno Unito, Germania, Francia, Spagna, Giappone, Australia, Brasile, Paesi Bassi — ognuna con un indirizzo demo mascherato.',
+          f3b: 'BANNER', f3t: 'Banner di stato in tempo reale', f3d: 'La pagina attiva mostra la posizione demo, l\'indirizzo mascherato e un cronometro di sessione attivo.',
+          f4b: 'ONESTÀ', f4t: 'Esplicitamente simulato', f4d: 'La console e il banner portano sempre una nota demo: nessun traffico viene instradato, inoltrato o cifrato.',
+          demoNote: 'Solo simulazione. TapVpn non instrada, inoltra, cifra né anonimizza alcun traffico; è una demo UX di un pannello di controllo VPN. Gli indirizzi demo usano gli intervalli di documentazione riservati (198.51.100.0/24, 203.0.113.0/24).',
+          cta: 'Scarica TapVpn (.zip)', ctaHint: 'caricala in chrome://extensions → Modalità sviluppatore → Carica estensione non impacchettata',
+          credit: 'Creato da Harley Vásquez', foot: 'Chromium MV3 · un permesso (storage) · solo demo',
+        },
+        de: {
+          ledNo: 'ein Tipp · zehn Demo-Standorte · null Routing',
+          heroTitle: 'Die simulierte Tunnel-Konsole',
+          heroSub: 'TapVpn ist eine ehrliche VPN-Oberflächensimulation: Tunnel ein-/ausschalten, Demo-Standort wählen und dabei zusehen, wie sich ein Statusbanner über die aktive Seite legt. Sie simuliert das Gefühl einer VPN-Konsole — berührt deinen echten Verkehr nie.',
+          f1b: 'STEUERUNG', f1t: 'Tunnel mit einem Tipp', f1d: 'Mit einem einzigen Knopf verbinden und trennen. Der Zustand übersteht das Neuladen des Popups.',
+          f2b: 'STANDORTE', f2t: 'Zehn Demo-Standorte', f2d: 'USA, Kanada, Großbritannien, Deutschland, Frankreich, Spanien, Japan, Australien, Brasilien, Niederlande — jeweils mit einer maskierten Demo-Adresse.',
+          f3b: 'BANNER', f3t: 'Live-Statusbanner', f3d: 'Die aktive Seite zeigt Demo-Standort, maskierte Adresse und einen laufenden Sitzungs-Timer.',
+          f4b: 'EHRLICHKEIT', f4t: 'Ausdrücklich simuliert', f4d: 'Konsole und Banner tragen immer einen Demo-Hinweis: kein Verkehr wird geroutet, weitergeleitet oder verschlüsselt.',
+          demoNote: 'Nur Simulation. TapVpn routet, leitet, verschlüsselt oder anonymisiert keinen Verkehr; es ist eine UX-Demo einer VPN-Konsole. Die Demo-Adressen nutzen die reservierten Dokumentationsbereiche (198.51.100.0/24, 203.0.113.0/24).',
+          cta: 'TapVpn herunterladen (.zip)', ctaHint: 'lade sie in chrome://extensions → Entwicklermodus → Entpackte Erweiterung laden',
+          credit: 'Erstellt von Harley Vásquez', foot: 'Chromium MV3 · eine Berechtigung (storage) · nur Demo',
+        },
+      };
+      var langs = { en: 'English', es: 'Español', fr: 'Français', pt: 'Português', it: 'Italiano', de: 'Deutsch' };
+      var KEY = 'tp:landingLang';
+      function apply(lang) {
+        var d = DICT[lang] || DICT.en;
+        document.documentElement.lang = lang;
+        var els = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < els.length; i++) {
+          var k = els[i].getAttribute('data-i18n');
+          if (d[k] !== undefined) els[i].textContent = d[k];
+        }
+        document.title = d.heroTitle + ' — TapVpn';
+      }
+      var sel = document.getElementById('langSel');
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      var lang = saved && DICT[saved] ? saved : (navigator.language || 'en').toLowerCase().split('-')[0];
+      if (!DICT[lang]) lang = 'en';
+      sel.value = lang;
+      apply(lang);
+      for (var i = 0; i < sel.options.length; i++) sel.options[i].textContent = langs[sel.options[i].value];
+      sel.addEventListener('change', function () {
+        apply(sel.value);
+        try { localStorage.setItem(KEY, sel.value); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
